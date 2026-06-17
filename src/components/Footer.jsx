@@ -1,6 +1,4 @@
-/**
- * Footer with author details and Digital Heroes link
- */
+
 function Footer() {
   return (
     <footer className="footer">

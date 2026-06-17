@@ -7,9 +7,6 @@ const SECURITY_TIPS = [
   'Avoid personal information in your passwords.',
 ];
 
-/**
- * Security tips section with best-practice guidance
- */
 function SecurityTips() {
   return (
     <section className="section tips" aria-labelledby="tips-title">

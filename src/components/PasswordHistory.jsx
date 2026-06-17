@@ -1,8 +1,4 @@
 import PasswordCard from './PasswordCard';
-
-/**
- * Displays the last 3 generated passwords (session-only, no localStorage)
- */
 function PasswordHistory({ history, onCopy }) {
   const slots = [0, 1, 2];
 

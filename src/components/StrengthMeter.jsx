@@ -1,8 +1,4 @@
 import { calculateEntropy, getStrengthFromEntropy } from '../utils/passwordUtils';
-
-/**
- * Password strength indicator with label and animated progress bar
- */
 function StrengthMeter({ password, options }) {
   const entropy = calculateEntropy(password, options);
   const strength = getStrengthFromEntropy(entropy);

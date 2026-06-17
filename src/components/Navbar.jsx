@@ -1,6 +1,3 @@
-/**
- * Navbar with logo and project title
- */
 function Navbar() {
   return (
     <header className="navbar">

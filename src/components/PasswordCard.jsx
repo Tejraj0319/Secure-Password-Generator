@@ -1,6 +1,3 @@
-/**
- * Reusable password display card with copy button
- */
 function PasswordCard({ password, index, onCopy, label }) {
   const handleCopy = async () => {
     if (!password) return;

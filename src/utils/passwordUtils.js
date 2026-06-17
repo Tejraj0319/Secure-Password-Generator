@@ -1,12 +1,9 @@
-/**
- * Character sets for password generation
- */
+// Character sets for password generation
 const UPPERCASE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const LOWERCASE = 'abcdefghijklmnopqrstuvwxyz';
 const NUMBERS = '0123456789';
 const SYMBOLS = '!@#$%^&*()-_=+[]{}|;:,.<>?';
 
-/** Characters excluded when "Exclude similar" is enabled */
 const SIMILAR_CHARS = new Set(['I', 'l', '1', 'O', '0']);
 
 export const DEFAULT_OPTIONS = {
@@ -18,11 +15,6 @@ export const DEFAULT_OPTIONS = {
   excludeSimilar: false,
 };
 
-/**
- * Build the character pool based on selected options
- * @param {Object} options - Password generation options
- * @returns {string} Available characters
- */
 export function buildCharset(options) {
   let charset = '';
 
@@ -38,22 +30,13 @@ export function buildCharset(options) {
   return charset;
 }
 
-/**
- * Cryptographically secure random integer in range [0, max)
- * @param {number} max - Exclusive upper bound
- * @returns {number}
- */
+
 function secureRandomInt(max) {
   const array = new Uint32Array(1);
   crypto.getRandomValues(array);
   return array[0] % max;
 }
 
-/**
- * Generate a single secure random password
- * @param {Object} options - Password generation options
- * @returns {string|null} Generated password or null if charset is empty
- */
 export function generatePassword(options) {
   const charset = buildCharset(options);
 
@@ -106,23 +89,12 @@ export function generatePassword(options) {
   return passwordChars.join('');
 }
 
-/**
- * Generate multiple passwords at once
- * @param {Object} options - Password generation options
- * @param {number} count - Number of passwords to generate
- * @returns {string[]} Array of generated passwords
- */
+
 export function generateMultiplePasswords(options, count = 3) {
   return Array.from({ length: count }, () => generatePassword(options)).filter(Boolean);
 }
 
-/**
- * Calculate password entropy in bits
- * Entropy = log2(charset_size) × password_length
- * @param {string} password - The password to analyze
- * @param {Object} options - Options used during generation
- * @returns {number} Entropy in bits (rounded)
- */
+
 export function calculateEntropy(password, options) {
   if (!password) return 0;
 
@@ -135,11 +107,6 @@ export function calculateEntropy(password, options) {
   return Math.round(entropy);
 }
 
-/**
- * Determine password strength based on entropy score
- * @param {number} entropy - Entropy in bits
- * @returns {{ label: string, level: number, percentage: number }}
- */
 export function getStrengthFromEntropy(entropy) {
   if (entropy < 40) {
     return { label: 'Weak', level: 1, percentage: 25 };
@@ -153,11 +120,6 @@ export function getStrengthFromEntropy(entropy) {
   return { label: 'Very Strong', level: 4, percentage: 100 };
 }
 
-/**
- * Validate that at least one character type is selected
- * @param {Object} options - Password generation options
- * @returns {boolean}
- */
 export function hasValidOptions(options) {
   return options.uppercase || options.lowercase || options.numbers || options.symbols;
 }

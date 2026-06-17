@@ -1,8 +1,4 @@
 import { useEffect } from 'react';
-
-/**
- * Toast notification component for copy success and error feedback
- */
 function Toast({ message, type = 'success', onClose }) {
   useEffect(() => {
     const timer = setTimeout(onClose, 3000);
@@ -26,7 +22,7 @@ function Toast({ message, type = 'success', onClose }) {
         onClick={onClose}
         aria-label="Close notification"
       >
-        ×
+        x
       </button>
     </div>
   );

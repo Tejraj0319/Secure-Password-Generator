@@ -17,9 +17,6 @@ const CHECKBOX_OPTIONS = [
   { key: 'excludeSimilar', label: 'Exclude similar characters', hint: 'I, l, 1, O, 0' },
 ];
 
-/**
- * Main password generator with controls, display, and multi-password section
- */
 function PasswordGenerator({ onPasswordGenerated, onCopy }) {
   const [options, setOptions] = useState({ ...DEFAULT_OPTIONS });
   const [password, setPassword] = useState('');
